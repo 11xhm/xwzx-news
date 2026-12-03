@@ -1,0 +1,468 @@
+/* ==========================================================================
+   设计令牌（Design Tokens）
+   —— 借鉴 youzan/vant 的 CSS 变量主题体系
+   —— 参考 vue3-vant-mobile / vue3-h5-template 的移动端 H5 工程实践
+
+   核心思路：
+   1. 先定义一套自己的语义化令牌（--text-primary、--bg-card…）
+   2. 再把 Vant 的变量（--van-*）映射到这些令牌上
+   3. 这样改一个 --brand-color，全站 Vant 组件跟着变
+   ========================================================================== */
+
+:root {
+  /* ---------- 品牌色 ---------- */
+  --brand-color: #e93b3d;
+  --brand-color-light: #ff6b6d;
+  --brand-color-weak: rgba(233, 59, 61, 0.08);
+
+  /* ---------- 文字灰阶 ---------- */
+  --text-primary: #1a1a1a;
+  --text-regular: #4e5969;
+  --text-secondary: #86909c;
+  --text-placeholder: #c9cdd4;
+
+  /* ---------- 背景 ---------- */
+  --bg-page: #f4f5f7;
+  --bg-card: #ffffff;
+  --bg-skeleton: #f2f3f5;
+
+  /* ---------- 边框与分割线 ---------- */
+  --border-color: #ebedf0;
+  --divider-color: #f2f3f5;
+
+  /* ---------- 圆角 ---------- */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-full: 999px;
+
+  /* ---------- 阴影 ---------- */
+  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.04);
+  --shadow-float: 0 4px 16px rgba(0, 0, 0, 0.1);
+
+  /* ---------- 间距 ---------- */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 12px;
+  --space-lg: 16px;
+
+  /* ---------- 字号 ---------- */
+  --font-xs: 11px;
+  --font-sm: 12px;
+  --font-md: 14px;
+  --font-lg: 16px;
+  --font-xl: 19px;
+
+  /* ---------- 布局高度（页面留白用） ---------- */
+  --nav-height: 46px;
+  --tabbar-height: 50px;
+  --safe-area-inset-bottom: env(safe-area-inset-bottom);
+
+  /* ======================================================================
+     把 Vant 变量映射到自定义令牌 —— 这一步是「组件能被主题控制」的关键
+     ====================================================================== */
+  --van-primary-color: var(--brand-color);
+  --van-danger-color: var(--brand-color);
+  --van-text-color: var(--text-primary);
+  --van-text-color-2: var(--text-secondary);
+  --van-text-color-3: var(--text-placeholder);
+  --van-background: var(--bg-page);
+  --van-background-2: var(--bg-card);
+  --van-border-color: var(--border-color);
+  --van-active-color: var(--divider-color);
+  --van-font-size-md: var(--font-md);
+  --van-font-size-lg: var(--font-lg);
+  --van-radius-md: var(--radius-md);
+  --van-radius-lg: var(--radius-lg);
+  --van-nav-bar-height: var(--nav-height);
+  --van-nav-bar-background: var(--bg-card);
+  --van-nav-bar-title-text-color: var(--text-primary);
+  --van-nav-bar-icon-color: var(--text-primary);
+  --van-tabbar-height: var(--tabbar-height);
+  --van-tabbar-background: var(--bg-card);
+  --van-tabbar-item-active-color: var(--brand-color);
+  --van-tabbar-item-text-color: var(--text-secondary);
+  --van-tabs-bottom-bar-color: var(--brand-color);
+  --van-tabs-nav-background: var(--bg-card);
+  --van-tab-active-text-color: var(--brand-color);
+  --van-tab-text-color: var(--text-regular);
+  --van-cell-background: var(--bg-card);
+  --van-field-input-text-color: var(--text-primary);
+  --van-button-primary-background: var(--brand-color);
+  --van-button-primary-border-color: var(--brand-color);
+  --van-loading-spinner-color: var(--brand-color);
+  --van-pull-refresh-head-text-color: var(--text-secondary);
+  --van-list-text-color: var(--text-secondary);
+  --van-popup-background: var(--bg-card);
+
+  /* ---------- 兼容旧变量名 ----------
+     My.vue / Settings.vue 仍在用 --primary-color 等旧名字。
+     这里做一层别名，保证它们不会失效，同时也能跟着主题/深色模式走。 */
+  --primary-color: var(--brand-color);
+  --text-color: var(--text-primary);
+  --background-color: var(--bg-page);
+  --secondary-color: var(--bg-skeleton);
+}
+
+/* ---------- 深色模式令牌 ---------- */
+html[data-theme='dark'] {
+  --text-primary: #e8e8e8;
+  --text-regular: #b4b8bf;
+  --text-secondary: #8a8f99;
+  --text-placeholder: #5a5f68;
+  --bg-page: #121212;
+  --bg-card: #1e1e1e;
+  --bg-skeleton: #262626;
+  --border-color: #2c2c2c;
+  --divider-color: #262626;
+  --shadow-card: none;
+  --shadow-float: 0 4px 16px rgba(0, 0, 0, 0.5);
+  --van-active-color: #2c2c2c;
+}
+
+/* ==========================================================================
+   基础样式
+   ========================================================================== */
+
+html {
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue',
+    'Microsoft YaHei', sans-serif;
+  font-size: var(--font-md);
+  line-height: 1.5;
+  color: var(--text-primary);
+  background-color: var(--bg-page);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* 适配 iPhone 底部安全区域 */
+.van-tabbar {
+  padding-bottom: var(--safe-area-inset-bottom);
+}
+
+/* ==========================================================================
+   通用工具类
+   ========================================================================== */
+
+.ellipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ellipsis-2 {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+}
+
+/* 骨架屏 */
+@keyframes skeleton-loading {
+  0% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0 50%;
+  }
+}
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--bg-skeleton) 25%,
+    var(--divider-color) 37%,
+    var(--bg-skeleton) 63%
+  );
+  background-size: 400% 100%;
+  animation: skeleton-loading 1.4s ease infinite;
+  border-radius: var(--radius-sm);
+}
+
+/* 按压反馈：移动端卡片统一的「按下变暗」手感 */
+.pressable {
+  transition: transform 0.16s ease, background-color 0.16s ease;
+}
+
+.pressable:active {
+  transform: scale(0.985);
+  background-color: var(--divider-color);
+}
+
+/* ==========================================================================
+   页面骨架：所有二级页面统一用 .page / .page-body 结构
+   ========================================================================== */
+
+.page {
+  min-height: 100vh;
+  padding-top: var(--nav-height);
+  padding-bottom: calc(var(--tabbar-height) + var(--safe-area-inset-bottom) + 8px);
+  background: var(--bg-page);
+}
+
+/* 没有底部标签栏的页面（详情、设置、登录等） */
+.page--no-tabbar {
+  padding-bottom: calc(var(--safe-area-inset-bottom) + 16px);
+}
+
+.page-body {
+  padding: var(--space-md);
+}
+
+/* 内容卡片 */
+.card {
+  padding: var(--space-md) var(--space-lg);
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+
+.card + .card {
+  margin-top: var(--space-md);
+}
+
+/* 区块标题 */
+.section-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-lg) var(--space-lg) var(--space-sm);
+  font-size: var(--font-md);
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.section-title__extra {
+  font-size: var(--font-sm);
+  font-weight: 400;
+  color: var(--text-secondary);
+}
+
+/* 列表行（收藏 / 历史 / 分类等复用） */
+.row-card {
+  display: flex;
+  gap: var(--space-md);
+  margin: 0 var(--space-md) var(--space-sm);
+  padding: var(--space-md);
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+
+.row-card__body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.row-card__title {
+  margin: 0;
+  font-size: var(--font-md);
+  font-weight: 600;
+  line-height: 1.42;
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.row-card__meta {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: var(--font-xs);
+  color: var(--text-secondary);
+}
+
+.row-card__thumb {
+  flex-shrink: 0;
+  width: 96px;
+  height: 68px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--bg-skeleton);
+}
+
+.row-card__thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* 列表卡片右下角的删除按钮 */
+.row-del {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  font-size: 12px;
+  color: var(--text-secondary);
+  background: rgba(0, 0, 0, 0.06);
+  cursor: pointer;
+}
+
+html[data-theme='dark'] .row-del {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* 空状态 */
+.empty-tip {
+  padding: 48px 0;
+  text-align: center;
+  font-size: var(--font-md);
+  color: var(--text-secondary);
+}
+
+/* ==========================================================================
+   Vant 组件皮肤：让所有页面视觉统一
+   ========================================================================== */
+
+/* 导航栏 */
+.van-nav-bar {
+  border-bottom: 0.5px solid var(--divider-color);
+}
+
+.van-nav-bar__title {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.van-nav-bar__text,
+.van-nav-bar .van-icon {
+  color: var(--text-regular);
+}
+
+/* 单元格 */
+.van-cell {
+  padding: 14px 16px;
+  font-size: 15px;
+  color: var(--text-primary);
+  background: var(--bg-card);
+}
+
+.van-cell::after {
+  border-color: var(--divider-color);
+}
+
+.van-cell-group {
+  background: var(--bg-card);
+}
+
+.van-cell__title {
+  color: var(--text-primary);
+}
+
+.van-cell__value {
+  color: var(--text-regular);
+}
+
+.van-cell__label {
+  color: var(--text-secondary);
+}
+
+/* 表单 */
+.van-field__label {
+  color: var(--text-regular);
+}
+
+.van-field__control::placeholder {
+  color: var(--text-placeholder);
+}
+
+/* 按钮：统一圆角，主色跟随品牌色 */
+.van-button {
+  border-radius: var(--radius-md);
+  font-weight: 500;
+}
+
+.van-button--large {
+  height: 46px;
+}
+
+.van-button--primary {
+  background: var(--brand-color);
+  border-color: var(--brand-color);
+}
+
+/* 标签 */
+.van-tag {
+  border-radius: var(--radius-sm);
+}
+
+/* 列表 / 下拉刷新提示文字 */
+.van-list__finished-text,
+.van-list__loading,
+.van-pull-refresh__head {
+  color: var(--text-secondary);
+  font-size: var(--font-sm);
+}
+
+/* 空状态 */
+.van-empty__description {
+  color: var(--text-secondary);
+  font-size: var(--font-md);
+}
+
+/* 弹层 */
+.van-popup--bottom {
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+}
+
+/* 网格（用于「我的」页入口） */
+.van-grid-item__content {
+  background: transparent;
+}
+
+.van-grid-item__text {
+  color: var(--text-regular);
+  font-size: var(--font-sm);
+}
+
+/* 页面过渡动画 */
+.slide-right-enter-active,
+.slide-right-leave-active,
+.slide-left-enter-active,
+.slide-left-leave-active {
+  transition: all 0.3s;
+}
+
+.slide-right-enter-from {
+  opacity: 0;
+  transform: translate3d(-100%, 0, 0);
+}
+
+.slide-right-leave-to {
+  opacity: 0;
+  transform: translate3d(100%, 0, 0);
+}
+
+.slide-left-enter-from {
+  opacity: 0;
+  transform: translate3d(100%, 0, 0);
+}
+
+.slide-left-leave-to {
+  opacity: 0;
+  transform: translate3d(-100%, 0, 0);
+}
