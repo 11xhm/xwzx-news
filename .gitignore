@@ -26,3 +26,8 @@ Thumbs.db
 
 # 测试覆盖率
 coverage/
+
+# Python 缓存（patches 目录里有 Python 代码）
+__pycache__/
+*.py[cod]
+
